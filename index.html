@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cathedral EdTech &amp; Library Menu — Teacher Quick-Card &amp; Booking Portal</title>
+  <meta name="description" content="5-minute Canvas &amp; AI recipe cards, Library Collaboration Menu, and 1-click 15-minute coaching booking with Mrs. Krista Bohannon at Cathedral High School." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#quick-cards">Skip to Quick-Cards</a>
+
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Cathedral EdTech and Library Menu Home">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="10" fill="#00205B" />
+            <rect x="2" y="2" width="36" height="36" rx="8" stroke="#C6922C" stroke-width="1.5" />
+            <path d="M11 13.5C11 12.6716 11.6716 12 12.5 12H18.2C19.2 12 20 12.8 20 13.8V28C19.1 27.1 17.8 26.6 16.4 26.6H12.5C11.6716 26.6 11 25.9284 11 25.1V13.5Z" fill="#FAF8F4" />
+            <path d="M29 13.5C29 12.6716 28.3284 12 27.5 12H21.8C20.8 12 20 12.8 20 13.8V28C20.9 27.1 22.2 26.6 23.6 26.6H27.5C28.3284 26.6 29 25.9284 29 25.1V13.5Z" fill="#C6922C" />
+            <circle cx="20" cy="9" r="1.8" fill="#C6922C" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Cathedral EdTech &amp; Library</span>
+          <span class="brand-sub">Teacher Quick-Card &amp; Booking Portal</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#schedule-banner" class="nav-link">This Week</a>
+        <a href="#quick-cards" class="nav-link">Quick-Cards</a>
+        <a href="#library-menu" class="nav-link">Library Menu</a>
+        <a href="#booking-section" class="nav-cta">Book 15 Min</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Calm, Scannable Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="eyebrow-pill">Cathedral High School • Indianapolis</span>
+            <span class="eyebrow-pill eyebrow-emerald">IndyPL Partner Library</span>
+          </div>
+          <h1 id="hero-heading">Calm, 5-minute tech recipes &amp; easy library collabs — built for between bells.</h1>
+          <p class="hero-lead">
+            Skip the frantic hallway troubleshooting. Grab a step-by-step Canvas, Google LTI, or CTRL+THINK quick-card, pick a ready-to-roll library partnership off the menu, or book a relaxed 15-minute walkthrough with <strong>Mrs. Krista Bohannon</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#quick-cards" class="btn btn-primary">Browse 12 Quick-Cards</a>
+            <a href="#library-menu" class="btn btn-secondary">Explore Library Menu</a>
+            <a href="#booking-section" class="btn btn-ghost">Book Mrs. Bohannon →</a>
+          </div>
+        </div>
+
+        <aside class="coach-card" aria-label="Coach Info">
+          <div class="coach-card-top">
+            <div class="coach-avatar" aria-hidden="true">KB</div>
+            <div>
+              <p class="coach-name">Mrs. Krista Bohannon</p>
+              <p class="coach-role">High School Librarian &amp; EdTech Coach</p>
+            </div>
+          </div>
+          <p class="coach-quote">
+            “Bring one half-baked idea, one tricky Canvas module, or one unit you want to freshen up. We’ll make it click in 15 minutes — zero judgment, zero jargon.”
+          </p>
+          <dl class="coach-stats">
+            <div>
+              <dt>Quick-Cards</dt>
+              <dd>12</dd>
+            </div>
+            <div>
+              <dt>Menu Items</dt>
+              <dd>11</dd>
+            </div>
+            <div>
+              <dt>Walkthroughs</dt>
+              <dd>15 min</dd>
+            </div>
+          </dl>
+          <div class="coach-contact-bar">
+            <span class="mono-chip">kbohannon@gocathedral.com</span>
+            <span class="office-hours-badge" id="hero-office-hours"></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- This Week's Pop-Up PD & Open-Gym Schedule Banner -->
+    <section id="schedule-banner" class="schedule-section" aria-labelledby="schedule-heading">
+      <div class="container">
+        <div class="schedule-shell">
+          <div class="schedule-header">
+            <div>
+              <span class="schedule-kicker">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span id="schedule-week-label">This Week in the Library &amp; Learning Commons</span>
+              </span>
+              <h2 id="schedule-heading">Pop-Up PD &amp; Tech Open-Gym Schedule</h2>
+            </div>
+            <p class="schedule-note" id="schedule-office-note"></p>
+          </div>
+
+          <div class="schedule-grid" id="schedule-list" role="list">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 1: 5-Minute Visual Quick-Card Recipe Library -->
+    <section id="quick-cards" class="section" aria-labelledby="quick-cards-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">5-Minute Visual Recipe Library</span>
+            <h2 id="quick-cards-heading">Self-Serve Teacher Quick-Cards</h2>
+            <p class="section-sub">
+              Click any card for exact click-paths, Mrs. Bohannon’s Pro Tip, common gotchas to skip, and a 1-page printable handout.
+            </p>
+          </div>
+          <div class="results-counter" aria-live="polite">
+            <span id="recipe-count">12</span> of 12 cards
+          </div>
+        </div>
+
+        <!-- Search + Category Filter Pills -->
+        <div class="toolbar">
+          <label class="search-wrap" for="recipe-search">
+            <span class="sr-only">Search recipe cards</span>
+            <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8" />
+              <path d="M13.5 13.5L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="recipe-search"
+              class="search-input"
+              placeholder="Search Canvas, SpeedGrader, CTRL+THINK, IndyPL, iPad, rubrics..."
+              autocomplete="off"
+            />
+          </label>
+
+          <div class="filter-pills" id="category-filters" role="group" aria-label="Filter recipe cards by category">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Recipe Card Grid -->
+        <div class="recipe-grid" id="recipe-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="empty-state hidden" id="recipe-empty">
+          <p class="empty-title">No quick-cards match that search yet.</p>
+          <p class="empty-sub">Clear your filter or ask Mrs. Bohannon to build a custom 5-minute walkthrough for your question.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-secondary" id="reset-filters-btn">Show All 12 Cards</button>
+            <a href="#booking-section" class="btn btn-primary">Request Custom Walkthrough</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 2: The Library Collaboration Menu (Boutique Café Layout) -->
+    <section id="library-menu" class="section menu-section" aria-labelledby="library-menu-heading">
+      <div class="container">
+        <div class="cafe-menu-frame">
+          <div class="cafe-menu-header">
+            <span class="cafe-ornament" aria-hidden="true">✦ ✦ ✦</span>
+            <span class="cafe-kicker">Cathedral Library &amp; Learning Commons</span>
+            <h2 id="library-menu-heading">The Library Collaboration Menu</h2>
+            <p class="cafe-sub">
+              Partnering with the library doesn’t require a week-long research paper. Order a 10-minute appetizer, a full co-taught main course, or a campus joy special — we’ll tailor every detail to your unit.
+            </p>
+            <div class="cafe-rule" aria-hidden="true"></div>
+          </div>
+
+          <div class="cafe-tiers" id="cafe-menu-tiers">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <div class="cafe-footer-note">
+            <span>All items include custom IndyPL resource curation, print/digital pathfinders, and zero extra grading burden.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 3: 1-Click "Book Mrs. Bohannon" Coaching & Collab Builder -->
+    <section id="booking-section" class="section booking-section" aria-labelledby="booking-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Zero-Friction Scheduling</span>
+            <h2 id="booking-heading">Book Mrs. Bohannon in 1 Click</h2>
+            <p class="section-sub">
+              Pick a period that fits your prep or before/after school, then launch a pre-filled email, drop a Google Calendar invite right onto both calendars, or copy the request.
+            </p>
+          </div>
+        </div>
+
+        <div class="booking-layout">
+          <!-- Booking Form -->
+          <form id="booking-form" class="booking-card" novalidate>
+            <div class="prefill-banner hidden" id="prefill-banner" role="status">
+              <span id="prefill-banner-text"></span>
+              <button type="button" class="prefill-clear" id="clear-prefill-btn" aria-label="Clear prefilled topic">Clear</button>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="teacher-name">Your Name <span class="req">*</span></label>
+                <input type="text" id="teacher-name" name="teacherName" placeholder="e.g., Ms. Alvarez or Coach Carter" required />
+              </div>
+
+              <div class="field">
+                <label for="teacher-dept">Department <span class="req">*</span></label>
+                <select id="teacher-dept" name="department" required>
+                  <option value="">Select department...</option>
+                  <option value="English">English</option>
+                  <option value="Social Studies">Social Studies</option>
+                  <option value="Theology">Theology</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Science">Science</option>
+                  <option value="World Languages">World Languages</option>
+                  <option value="Fine &amp; Performing Arts">Fine &amp; Performing Arts</option>
+                  <option value="Business &amp; Technology">Business &amp; Technology</option>
+                  <option value="Health &amp; Physical Education">Health &amp; Physical Education</option>
+                  <option value="Counseling &amp; Student Support">Counseling &amp; Student Support</option>
+                  <option value="Administration / Other">Administration / Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="request-type">What Can We Work On? <span class="req">*</span></label>
+              <select id="request-type" name="requestType" required>
+                <option value="15-Min Canvas Walkthrough">15-Min Canvas Walkthrough</option>
+                <option value="Pop-Up PD Follow-Up">Pop-Up PD Follow-Up</option>
+                <option value="Library Class Collab">Library Class Collab</option>
+                <option value="Custom Book Pull">Custom Book Pull</option>
+                <option value="AI Assignment Brainstorm">AI Assignment Brainstorm</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="preferred-date">Preferred Date <span class="req">*</span></label>
+                <input type="date" id="preferred-date" name="preferredDate" required />
+              </div>
+
+              <div class="field">
+                <label for="preferred-period">Preferred Period <span class="req">*</span></label>
+                <select id="preferred-period" name="preferredPeriod" required>
+                  <option value="Before School (7:30 AM)">Before School (7:30 AM)</option>
+                  <option value="Period 1 (8:00 AM)">Period 1 (8:00 AM)</option>
+                  <option value="Period 2 (8:55 AM)">Period 2 (8:55 AM)</option>
+                  <option value="Period 3 (9:50 AM)">Period 3 (9:50 AM)</option>
+                  <option value="Period 4 (10:45 AM)">Period 4 (10:45 AM)</option>
+                  <option value="Period 5 (11:40 AM)">Period 5 (11:40 AM)</option>
+                  <option value="Period 6 (12:35 PM)">Period 6 (12:35 PM)</option>
+                  <option value="Period 7 (1:30 PM)">Period 7 (1:30 PM)</option>
+                  <option value="After School (3:15 PM)">After School (3:15 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="booking-notes">Notes, Course/Grade, or Specific Goal</label>
+              <textarea
+                id="booking-notes"
+                name="notes"
+                rows="4"
+                placeholder="Share your class level, unit topic, Canvas course name, or what feels stuck right now..."
+              ></textarea>
+            </div>
+
+            <p class="form-hint" id="form-validation-msg" role="alert"></p>
+          </form>
+
+          <!-- Instant Output & 3 Zero-Backend Actions -->
+          <div class="booking-output">
+            <div class="preview-card">
+              <div class="preview-header">
+                <span class="mono-chip">Ready to Send</span>
+                <span class="preview-recipient">To: kbohannon@gocathedral.com</span>
+              </div>
+              <pre class="preview-text" id="booking-preview"></pre>
+
+              <div class="action-stack">
+                <button type="button" class="btn btn-primary btn-block" id="btn-mailto">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                    <rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M3.5 6L10 10.8L16.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Open Pre-Filled Email to Mrs. Bohannon
+                </button>
+
+                <button type="button" class="btn btn-emerald btn-block" id="btn-gcal">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                    <rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M3 8H17M6.5 2.5V5.5M13.5 2.5V5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                  Create Google Calendar Invite
+                </button>
+
+                <button type="button" class="btn btn-secondary btn-block" id="btn-copy">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                    <rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M13 7V5C13 3.89543 12.1046 3 11 3H5C3.89543 3 3 3.89543 3 5V11C3 12.1046 3.89543 13 5 13H7" stroke="currentColor" stroke-width="1.6" />
+                  </svg>
+                  <span id="btn-copy-label">Copy Request to Clipboard</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="reassurance-note">
+              <strong>Where do we meet?</strong> Your classroom, the Library Coach Desk, or a quick 15-minute Google Meet — just note your preference above!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer with Discreet Mrs. Bohannon Edit Mode -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Cathedral High School Library &amp; EdTech Coaching</p>
+        <p class="footer-meta">Indianapolis, IN • Partner with Indianapolis Public Library (IndyPL) • <a href="mailto:kbohannon@gocathedral.com">kbohannon@gocathedral.com</a></p>
+      </div>
+      <button type="button" class="edit-mode-trigger" id="open-edit-mode-btn">
+        Mrs. Bohannon Edit Mode
+      </button>
+    </div>
+  </footer>
+
+  <!-- Visual Quick-Card Recipe Modal (also used for 1-Page Print) -->
+  <div class="modal-backdrop hidden" id="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="modal-recipe-title">
+    <div class="modal-sheet recipe-modal-sheet" role="document">
+      <div class="modal-top-bar no-print">
+        <div class="modal-meta-row" id="modal-meta-badges"></div>
+        <button type="button" class="modal-close" id="close-recipe-modal" aria-label="Close recipe card">✕</button>
+      </div>
+
+      <article class="printable-recipe" id="printable-recipe-content">
+        <div class="print-only-header">
+          <span>Cathedral High School • EdTech &amp; Library Quick-Card</span>
+          <span>Mrs. Krista Bohannon • kbohannon@gocathedral.com</span>
+        </div>
+
+        <header class="recipe-modal-header">
+          <div class="print-meta-line" id="print-meta-line"></div>
+          <h2 id="modal-recipe-title"></h2>
+          <p class="recipe-modal-why" id="modal-recipe-why"></p>
+        </header>
+
+        <section class="recipe-steps-section" aria-label="Step-by-step instructions">
+          <h3 class="steps-heading">Exact Click-Path Steps</h3>
+          <ol class="recipe-steps" id="modal-recipe-steps"></ol>
+        </section>
+
+        <div class="callouts-grid">
+          <div class="callout callout-pro">
+            <div class="callout-title">
+              <span class="callout-badge">Pro Tip</span>
+              Mrs. Bohannon’s Pro Tip
+            </div>
+            <p id="modal-recipe-protip"></p>
+          </div>
+
+          <div class="callout callout-gotcha">
+            <div class="callout-title">
+              <span class="callout-badge">Skip This</span>
+              Common Gotcha to Skip
+            </div>
+            <p id="modal-recipe-gotcha"></p>
+          </div>
+        </div>
+
+        <div class="print-only-footer">
+          Need a 15-minute walkthrough? Email kbohannon@gocathedral.com or stop by the Library Coach Desk.
+        </div>
+      </article>
+
+      <div class="modal-footer-actions no-print">
+        <button type="button" class="btn btn-secondary" id="modal-print-btn">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+            <path d="M5 7V3H15V7M5 14H4C2.89543 14 2 13.1046 2 12V9C2 7.89543 2.89543 7 4 7H16C17.1046 7 18 7.89543 18 9V12C18 13.1046 17.1046 14 16 14H15M5 11H15V17H5V11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+          Print 1-Page Quick-Card
+        </button>
+        <button type="button" class="btn btn-primary" id="modal-book-btn">
+          Book a 15-Min Walkthrough for This →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mrs. Bohannon Edit Mode Modal (Weekly Pop-Up PD & Office Hours Editor) -->
+  <div class="modal-backdrop hidden no-print" id="edit-mode-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-sheet edit-modal-sheet" role="document">
+      <div class="modal-top-bar">
+        <div>
+          <span class="mono-chip">Local Browser Save</span>
+          <h2 id="edit-modal-title" class="edit-modal-heading">Mrs. Bohannon Edit Mode</h2>
+        </div>
+        <button type="button" class="modal-close" id="close-edit-modal" aria-label="Close Edit Mode">✕</button>
+      </div>
+
+      <p class="edit-modal-desc">
+        Update this week’s Pop-Up PD sessions and office hours in seconds. Changes save automatically to your browser’s <code>localStorage</code>.
+      </p>
+
+      <form id="schedule-editor-form" class="editor-form">
+        <div class="form-row">
+          <div class="field">
+            <label for="edit-week-label">Banner Week Label</label>
+            <input type="text" id="edit-week-label" required />
+          </div>
+          <div class="field">
+            <label for="edit-office-hours">Hero Office Hours Badge</label>
+            <input type="text" id="edit-office-hours" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="edit-office-note">Schedule Banner Note</label>
+          <input type="text" id="edit-office-note" required />
+        </div>
+
+        <div class="editor-sessions-header">
+          <h3>Upcoming Pop-Up PD &amp; Open-Gym Sessions</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="add-session-btn">+ Add Session</button>
+        </div>
+
+        <div id="editor-sessions-list" class="editor-sessions-list">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="editor-actions">
+          <button type="button" class="btn btn-ghost" id="reset-schedule-btn">Reset to Defaults</button>
+          <div class="editor-actions-right">
+            <button type="button" class="btn btn-secondary" id="cancel-edit-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Weekly Schedule</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
